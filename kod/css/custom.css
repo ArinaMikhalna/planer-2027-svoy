@@ -1,0 +1,51 @@
+/* Custom cards share the same type, progress bar and controls as Water / Win. */
+.custom-card .custom-body{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;flex:1;overflow:visible}
+.custom-card .card-head>.card-option-art{width:28px;height:28px;flex-shrink:0}
+.custom-card .card-head h2{overflow-wrap:anywhere}
+.custom-amount{display:flex;flex-direction:column;gap:8px;min-width:0;margin:auto 0 0}
+.custom-card .custom-amount .big-number{font-size:56px;white-space:nowrap;line-height:1}
+.custom-card .custom-amount .custom-long-number{font-size:40px}
+.custom-amount .mono{overflow-wrap:anywhere}
+.custom-card .progress{flex-shrink:0;margin:4px 0}
+.custom-card .controls{margin-top:auto;flex-wrap:wrap}
+.custom-card .custom-question{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.custom-card textarea{width:100%;min-height:70px;flex:1;resize:vertical}
+.custom-card .custom-previous{font-size:12px;line-height:1.4;overflow-wrap:anywhere;margin:0;max-height:4.2em;overflow:auto;flex-shrink:0}
+.custom-card .custom-list{flex:none;margin:-10px -12px;padding:10px 12px;box-sizing:content-box;height:var(--list-height,auto);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-top) transparent}
+.custom-card .custom-item{display:flex;align-items:center;gap:7px;min-height:32px;padding:2px 0;cursor:pointer}
+.custom-item .item-text{font-size:13px;min-width:0;flex:1}
+.custom-item.done .item-text{text-decoration:line-through}
+.custom-item .item-text:after{display:none}
+@media(max-width:700px){
+ .custom-card .custom-item{min-height:44px}
+ .custom-card .custom-question,.custom-card .custom-previous,.custom-item .item-text{font-size:14px}
+ .custom-card .controls .icon-button{width:44px;height:44px}
+}
+/* The list scrolls, while its sole creation action stays in sight. */
+dialog.cards-dialog{width:1080px;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:hidden}
+.cards-dialog .cards-panel{display:flex;flex-direction:column;padding:22px;max-height:calc(100vh - 42px);max-height:calc(100dvh - 42px);overflow:hidden}
+.cards-panel-head{flex-shrink:0;margin-bottom:12px}.cards-panel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;grid-auto-rows:min-content;align-content:start;overflow:auto;min-height:0;padding:0 3px}
+.custom-option{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto 44px;gap:7px;align-items:center;min-height:76px;padding:10px 0;border-top:1px solid var(--line)}
+.custom-option .card-option-art{width:36px;height:38px}.custom-option .card-option-text{gap:4px;line-height:1.35}.custom-option .card-option-text strong{font-size:14px;overflow-wrap:anywhere}.custom-option .card-option-text>span{font-size:12px}
+.card-order-actions{display:flex;gap:3px}.custom-option .icon-button{width:28px;height:28px}.custom-option .card-drag{border:0;background:none;color:var(--muted);cursor:grab}.custom-option .card-drag:active{cursor:grabbing}.custom-option .card-rename{width:100%;min-width:0;padding:6px;font-size:14px}.custom-option .switch{justify-self:end;grid-column:5}
+.cards-panel-foot{display:flex;justify-content:center;flex-shrink:0;border-top:1px solid var(--line);padding-top:16px;margin-top:8px}.cards-panel-foot button{min-height:44px;min-width:210px}
+.view-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}.view-tile{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--field);padding:16px;min-height:86px}.view-tile>span:not(.icon){display:grid;gap:6px;min-width:0;flex:1}.view-tile strong{font-size:14px}.view-tile small{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}.view-tile>.icon:first-child{color:var(--accent-bright)}.view-tile>.icon:last-child{width:14px;color:var(--muted)}
+.view-screen{display:grid;grid-template-columns:minmax(0,1fr) 30px 30px 66px;align-items:center;gap:8px;margin:12px 0}.view-screen input{min-width:0;font:inherit}.view-screen small{font-size:12px;text-align:center}.view-screen .switch{justify-self:center}
+.me-settings-quiet{border-top:1px solid var(--line);padding-top:20px;margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.me-settings-quiet>.me-decor-row{border:0;margin:0;padding:0;gap:12px}.me-settings-quiet>.me-settings-end{margin:0;margin-left:auto;padding:0;border:0}.me-settings-quiet>.soft,.me-settings-quiet .me-settings-end .soft{color:var(--muted);font-size:12px}
+.me-theme-svoya{--preview-glow:#60489a;--preview-bg:#12161d;--preview-text:#fff;--preview-accent:#ac92ff}
+.dialog-form select{font:inherit;color:var(--text);background:var(--glass-mid);border:1px solid var(--line);border-radius:8px;min-height:44px;width:100%;margin:6px 0}
+.today-banners{display:flex;align-items:stretch;gap:12px;margin-bottom:14px;min-width:0}.today-banners:empty{display:none}
+.settings-warning,.god-banner{display:flex;gap:10px;align-items:center;flex:1;min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--glass-mid);font-size:13px}
+.settings-warning>span,.god-banner>span{flex:1;min-width:0}.settings-warning button,.god-banner button{flex-shrink:0;font-size:12px;min-height:32px}.god-banner .banner-close{margin-left:auto}
+@media(min-width:701px){.has-vetka .today-banners>div:first-child{padding-left:70px}}
+@media(max-width:1000px){.view-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.cards-panel-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .cards-dialog .cards-panel{padding:18px 14px}.cards-panel-head h2{font-size:34px}.cards-panel-list{gap:0}.custom-option{grid-template-columns:44px 36px minmax(0,1fr) 48px;gap:6px;min-height:112px;padding:10px 0}.custom-option .card-option-text strong{font-size:15px}.custom-option .card-option-text>span{font-size:13px}.custom-option .switch{grid-column:4;grid-row:1}.custom-option .card-drag{grid-row:1/3;align-self:start}.card-order-actions{grid-column:3/5;justify-content:flex-end;grid-row:2}.custom-option .icon-button{width:44px;height:44px;min-width:44px;min-height:44px}.custom-option .card-rename,.custom-body textarea{font-size:16px}.cards-panel-foot{padding-top:12px}.cards-panel-foot button{width:100%}
+ .view-settings{grid-template-columns:minmax(0,1fr)}.view-tile{min-height:80px}.view-tile small{font-size:13px}.view-screen{grid-template-columns:minmax(0,1fr) 44px 44px 48px;gap:6px}.view-screen input{font-size:16px}.view-screen small{font-size:13px}
+ .me-settings-quiet{align-items:stretch;flex-direction:column;gap:16px}.me-settings-quiet>.me-settings-end{margin-left:0}.me-settings-quiet>.me-decor-row{min-height:44px}.me-settings-quiet>.soft,.me-settings-quiet .me-settings-end .soft{font-size:13px}
+ .today-banners{flex-direction:column;gap:8px}.settings-warning,.god-banner{flex-wrap:wrap;padding:12px;font-size:13px}.has-vetka .today-banners>div:first-child{padding-left:24px}.settings-warning>span,.god-banner>span{flex-basis:100%}.settings-warning button,.god-banner button{min-height:44px;font-size:13px}
+ .custom-body button{min-width:44px;min-height:44px}
+}
+
+.removed-cards{grid-column:1/-1;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.removed-cards h3{margin:0 0 12px;font-size:18px}.removed-card{display:flex;align-items:center;gap:16px;padding:12px 0}.removed-card .card-option-text{flex:1;min-width:0;overflow-wrap:anywhere}.removed-actions{display:flex;gap:8px;flex-wrap:wrap}.removed-actions button{min-height:44px;font-size:13px}
+@media(max-width:700px){.removed-card{align-items:stretch;flex-direction:column;gap:10px}.removed-actions{justify-content:space-between}}

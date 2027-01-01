@@ -1,0 +1,21 @@
+/* Полоса «записи не сохраняются», экран повреждённых записей, точка возврата. Цвета – из темы. */
+.boot-note{max-width:560px;margin:18vh auto;padding:0 20px;text-align:center;font-size:16px;line-height:1.6;opacity:0;animation:boot-note .3s 3s forwards}
+@keyframes boot-note{to{opacity:1}}
+.safety-strip{display:flex;flex-direction:row;align-items:center;gap:20px;padding:16px 20px;margin-bottom:14px;border-color:var(--accent);width:100%}
+.safety-strip-text{flex:1;min-width:0}.safety-strip strong{font-size:16px}.safety-strip p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.safety-actions{display:flex;flex-wrap:wrap;gap:10px}.safety-actions button{min-height:44px}
+.safety-strip .safety-actions{justify-content:flex-end}
+.start-overlay.has-strip{grid-template-rows:auto minmax(0,1fr)}.start-overlay>.safety-strip{max-width:980px;margin:0 0 14px}
+.start-overlay.has-strip>.start-card{min-height:0}
+.safety-card .muted{font-size:14px;line-height:1.55;margin:0 0 22px}
+.dialog-text{margin:0 0 12px;font-size:14px;line-height:1.55}.dialog-form .safety-actions{margin:16px 0}.dialog-form .dialog-actions{flex-wrap:wrap}.dialog-actions button{min-height:44px}
+.safety-option{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:14px}.safety-option>div{flex:1}.safety-option small{display:block;font-size:13px;line-height:1.5;margin-top:3px}
+.safety-option .switch{flex-shrink:0}
+.safety-rows{display:grid;gap:12px}.safety-rows[hidden]{display:none}.safety-row{border-top:1px solid var(--line);padding-top:12px}.me-backup .safety-row p{margin:0 0 8px}
+.me-settings-end{display:flex;justify-content:flex-start;margin-top:16px}.me-settings-end button{min-height:44px}
+@media(min-width:701px){.has-vetka .app>.safety-strip{padding-left:80px}}
+@media(max-width:700px){
+ .safety-strip{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.safety-strip .safety-actions{justify-content:stretch}.safety-strip .safety-actions button{flex:1}
+ .start-overlay.has-strip{align-items:stretch}.start-overlay.has-strip>.start-card{min-height:60vh}
+ .dialog-actions button{flex:1}
+}

@@ -1,0 +1,17 @@
+Шрифты планера
+
+Doto
+Copyright 2024-2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)
+https://openfontlicense.org
+
+JetBrainsMono
+Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+https://scripts.sil.org/OFL
+
+Onest
+Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+https://openfontlicense.org
+
+SofiaSansExtraCondensed
+Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+https://scripts.sil.org/OFL

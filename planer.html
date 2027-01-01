@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru" data-theme="zhar">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; font-src 'self' file: data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0809">
+<title>Планер 2027</title>
+<link rel="stylesheet" href="kod/css/fonts.css">
+<link rel="stylesheet" href="kod/css/base.css">
+<link rel="stylesheet" href="kod/css/today.css">
+<link rel="stylesheet" href="kod/css/week.css">
+<link rel="stylesheet" href="kod/css/year.css">
+<link rel="stylesheet" href="kod/css/notes.css">
+<link rel="stylesheet" href="kod/css/me.css">
+<link rel="stylesheet" href="kod/css/start.css">
+<link rel="stylesheet" href="kod/css/custom.css">
+<link rel="stylesheet" href="kod/css/event-editor.css">
+<link rel="stylesheet" href="kod/css/safety.css">
+<link rel="stylesheet" href="kod/css/skin.css">
+<link rel="icon" href="znachki/znachok-192.png" type="image/png">
+<link rel="apple-touch-icon" href="znachki/znachok-180.png">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="light light-one"></div><div class="light light-two"></div><div class="light light-three"></div></div>
+<div class="grain" aria-hidden="true"></div><canvas id="snow" aria-hidden="true"></canvas><div id="festive" aria-hidden="true"></div>
+<div class="app">
+<header class="app-header">
+<a class="brand" href="#today" aria-label="Планер 2027, сегодня"><span class="brand-mark">п</span><span>ПЛАНЕР <b>2027</b></span></a>
+<nav class="nav" aria-label="Экраны планера"><span class="nav-pill" aria-hidden="true"></span></nav>
+<div class="header-right"><div class="clock"><strong id="clock-time"></strong><span id="clock-date"></span></div><button id="theme-toggle" class="icon-button" type="button" aria-label="Тема и Новый год" aria-expanded="false" aria-controls="theme-panel"></button></div>
+<aside id="theme-panel" class="theme-panel" aria-label="Оформление" hidden><p class="mono">ТВОЁ НАСТРОЕНИЕ</p><div id="swatches"></div><div class="decor-setting"><span>Новый год</span><button id="decor-toggle" class="switch" type="button" role="switch" aria-label="Новый год" aria-checked="true"><span></span></button></div></aside>
+</header>
+<main id="screen" tabindex="-1"><p class="boot-note">Планер не запустился. На телефоне он открывается только по ссылке, а на компьютере – в Chrome, Safari, Edge или Firefox. Записи на месте, с ними ничего не случилось</p></main>
+
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="editor" aria-labelledby="dialog-title"></dialog>
+<script src="kod/js/strazh.js"></script>
+<script src="nastroyki.js"></script>
+<script src="moy-god.js"></script>
+<script src="kod/js/nastroyki-proverka.js"></script>
+<script src="kod/js/pusk.js"></script>
+<script src="kod/js/core.js"></script>
+<script src="kod/js/safety.js"></script>
+<script src="kod/js/view.js"></script>
+<script src="kod/js/custom.js"></script>
+<script src="kod/js/god.js"></script>
+<script src="kod/js/decor.js"></script>
+<script src="kod/js/event-editor.js"></script>
+<script src="kod/js/today.js"></script>
+<script src="kod/js/week.js"></script>
+<script src="kod/js/year.js"></script>
+<script src="kod/js/notes.js"></script>
+<script src="kod/js/me.js"></script>
+<script src="kod/js/start.js"></script>
+<script src="kod/js/skin.js"></script>
+<script src="kod/js/start-planera.js"></script>
+</body>
+</html>

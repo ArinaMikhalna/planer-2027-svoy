@@ -1,0 +1,315 @@
+/* Скин: холодное стекло + один общий жар. Грузится последним. */
+:root{
+  --bg:#040507;--text:#f4f7ff;--muted:#9aa6be;--accent:#ff3d14;--accent-bright:#ff6d33;--accent-ink:#fff;--accent-rgb:255,61,20;
+  --hot:255,66,22;--mid:196,34,8;--deep:92,16,12;
+  --glass-top:#28313f;--glass-mid:#12161d;--glass-low:#080a0e;
+  --line:rgba(168,192,235,.15);--line-top:rgba(206,224,255,.34);--field:rgba(150,178,230,.085);--bar:#6b86b6;--nav:rgba(18,22,30,.82);
+  --day-a:#ffd0a0;--day-b:#ff8a2b;--art-hue:0deg;--art-sat:1
+}
+:root[data-theme=noch]{--bg:#03050f;--text:#f3f6ff;--muted:#a3b2d8;--accent:#4d7dff;--accent-bright:#86a9ff;--accent-ink:#fff;--accent-rgb:77,125,255;--hot:62,112,255;--mid:30,62,196;--deep:16,28,92;--glass-top:#2a3563;--glass-mid:#141a38;--glass-low:#090c1e;--bar:#7f95cf;--nav:rgba(14,19,42,.84);--day-a:#e2ecff;--day-b:#8fb2ff;--art-hue:212deg;--art-sat:1.05}
+:root[data-theme=yantar]{--bg:#050403;--text:#fff8ea;--muted:#b3aa98;--accent:#f79a12;--accent-bright:#ffc04d;--accent-ink:#241400;--accent-rgb:247,154,18;--hot:255,158,26;--mid:190,98,6;--deep:84,42,8;--glass-top:#2d2c2e;--glass-mid:#151416;--glass-low:#0a090a;--bar:#8f8b88;--nav:rgba(22,20,20,.84);--day-a:#fff0c8;--day-b:#ffc24a;--art-hue:12deg;--art-sat:1.1}
+:root[data-theme=neon]{--bg:#0a0312;--text:#fff4fd;--muted:#cfa9d6;--accent:#ff3fb4;--accent-bright:#ff86d2;--accent-ink:#fff;--accent-rgb:255,63,180;--hot:255,48,172;--mid:176,22,160;--deep:84,16,110;--glass-top:#46265c;--glass-mid:#221031;--glass-low:#12081c;--bar:#a182c4;--nav:rgba(34,14,46,.84);--day-a:#ffe0f5;--day-b:#ff9ddb;--art-hue:-48deg;--art-sat:1.05}
+:root[data-theme=led]{--bg:#a9e2dc;--text:#07393a;--muted:#3a6a69;--accent:#00897c;--accent-bright:#12b3a2;--accent-ink:#fff;--accent-rgb:0,137,124;--hot:18,196,178;--mid:70,212,198;--deep:166,236,226;--glass-top:#ffffff;--glass-mid:#f3fcfa;--glass-low:#dff5f1;--line:rgba(10,110,102,.16);--line-top:#fff;--field:rgba(0,120,110,.075);--bar:#74bdb4;--nav:rgba(255,255,255,.86);--day-a:#fff;--day-b:#d6fff7;--art-hue:158deg;--art-sat:.95}
+
+.ambient{background:radial-gradient(60vw 46vh at 0 0,rgba(var(--mid),.34),transparent 70%),radial-gradient(60vw 52vh at 100% 100%,rgba(var(--mid),.38),transparent 72%),var(--bg)}
+.light-one{opacity:.16}.light-two{opacity:.16}.light-three{display:none}
+.grain{opacity:.05;mix-blend-mode:overlay}
+
+/* одно и то же пятно света видно сквозь все карточки */
+.card,.today-grid .card-hero,.today-grid .card-word,.today-grid .card-win,.today-grid .card-feeling,.today-grid .card-book{
+  border:1px solid var(--line);border-radius:18px;
+  background:
+    radial-gradient(35vw 64vh at calc(0px - var(--x,0px)) calc(60px - var(--y,0px)),rgba(var(--hot),.9) 0,rgba(var(--mid),.74) 38%,rgba(var(--deep),.4) 68%,transparent 100%),
+    radial-gradient(52vw 62vh at calc(var(--pw,100vw) - var(--x,0px)) calc(var(--ph,100vh) - var(--y,0px)),rgba(var(--hot),.94) 0,rgba(var(--mid),.8) 30%,rgba(var(--deep),.5) 62%,transparent 100%),
+    linear-gradient(178deg,var(--glass-top) 0,var(--glass-mid) 30%,var(--glass-low) 78%);
+  box-shadow:inset 0 1px 0 var(--line-top),inset 0 0 0 1px rgba(255,255,255,.015),inset 0 22px 34px -26px rgba(214,229,255,.32),0 10px 26px -8px rgba(0,0,0,.75);
+  overflow:visible}
+.today-grid .card-hero{background:
+    radial-gradient(130% 150% at 0 0,rgb(var(--hot)) 0,rgb(var(--mid)) 38%,rgb(var(--deep)) 78%,var(--glass-low) 112%);
+  box-shadow:inset 0 1px 0 rgba(var(--edge-rgb),.5),inset 0 30px 50px -34px rgba(var(--sheen-rgb),.6),0 18px 60px -18px rgba(var(--hot),.6)}
+:root[data-theme=led] .card{box-shadow:inset 0 1px 0 #fff,0 12px 28px -12px rgba(0,92,86,.32)}
+:root[data-theme=led] .today-grid .card-hero{color:#fff;--text:#fff;--muted:#e2fffa;background:radial-gradient(130% 150% at 0 0,#0fae9f 0,#07887e 50%,#066b66 105%)}
+
+/* шрифт плотнее, подписи чище */
+.item-text,.event-title,.streak-title,.book-title{font-weight:600;letter-spacing:-.012em}
+.card-head h2{font-weight:700;letter-spacing:.13em}
+.today-grid .hero-month{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.22)}
+.hero-day{background:linear-gradient(180deg,var(--day-a) 8%,var(--day-b) 88%);-webkit-background-clip:text;background-clip:text}
+.big-number,.ring-number{text-shadow:0 0 26px rgba(206,224,255,.24)}
+:root[data-theme=led] .big-number,:root[data-theme=led] .ring-number{text-shadow:none}
+
+/* накал */
+.primary,.glow{background:linear-gradient(180deg,var(--accent-bright),var(--accent) 58%);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -5px 9px -4px rgba(0,0,0,.28),0 0 0 1px rgba(var(--accent-rgb),.5),0 4px 22px rgba(var(--accent-rgb),.62)}
+.primary{font-weight:700}
+.check-button[aria-pressed=true]:before{background:linear-gradient(180deg,var(--accent-bright),var(--accent) 70%);border-color:transparent;box-shadow:0 0 0 1px rgba(var(--accent-rgb),.5),0 0 16px rgba(var(--accent-rgb),.75)}
+.ring-fill{filter:drop-shadow(0 0 7px rgba(var(--accent-rgb),.95))}
+.progress>*{box-shadow:0 0 14px rgba(var(--accent-rgb),.8)}
+.card-hero .ring-fill{stroke:var(--day-a);filter:drop-shadow(0 0 8px rgba(var(--ring-glow-rgb),.9))}.card-hero .ring-track{stroke:rgba(0,0,0,.26)}
+.card-hero .progress{background:rgba(0,0,0,.3)}.card-hero .progress>*{background:linear-gradient(90deg,#fff,var(--day-a));box-shadow:0 0 12px rgba(var(--progress-glow-rgb),.8)}
+.nav{box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 var(--line-top)}
+.nav-pill{background:#fff;box-shadow:0 0 26px rgba(230,238,255,.55)}
+
+/* настоящий снег: полоски из картинки */
+.snow-cap{display:none}
+.snow-real{position:absolute;left:-3px;right:-3px;top:-15px;height:26px;border-radius:14px 14px 12px 12px;overflow:hidden;pointer-events:none;z-index:3;
+  background-repeat:no-repeat;filter:drop-shadow(0 3px 3px rgba(4,10,26,.5));
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5px,#000 calc(100% - 5px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5px,#000 calc(100% - 5px),transparent 100%)}
+
+/* объёмные предметы */
+.art{position:absolute;pointer-events:none;z-index:0;background-size:contain;background-repeat:no-repeat;background-position:center;filter:hue-rotate(var(--art-hue)) saturate(var(--art-sat)) drop-shadow(0 12px 18px rgba(0,0,0,.45));animation:art-float 7s ease-in-out infinite alternate}
+/* значок в шапке карточки */
+.card-head .icon-chip,.card-icon{background:rgba(var(--accent-rgb),.2)}
+.card>*:not(.art):not(.snow-real){position:relative;z-index:1}
+@keyframes art-float{from{transform:translateY(3px) rotate(-1.5deg)}to{transform:translateY(-5px) rotate(2deg)}}
+.card-word .art{right:-2px;top:34px;width:122px;height:122px}
+.card-win .art{right:12px;bottom:8px;width:84px;height:84px}
+.card-win .win-who{max-width:62%}.card-win .recent-wins{max-width:66%}
+.card-book .art{right:10px;top:9px;width:76px;height:52px}
+.card-book .book-title{margin-top:12px}
+.card-book .book-amount{margin-top:auto}
+.card-sleep .art{left:112px;top:30px;width:62px;height:62px}
+.card-streaks .art{right:14px;top:32px;width:74px;height:92px}
+.card-streaks .streak-row{padding-right:84px}
+/* мини-предметы в шапках */
+.badge.has-art{width:30px;height:30px;margin:-4px 0;border:0;background:none center/contain no-repeat;box-shadow:none;filter:hue-rotate(var(--art-hue)) saturate(var(--art-sat)) drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.badge.has-art>*{display:none}
+/* мелочи */
+.card-hero{--muted:var(--hot-caption)}.card-word{--muted:var(--word-caption-early)}
+:root[data-theme=noch] .card-hero,:root[data-theme=noch] .card-word{--muted:#d6e2ff}:root[data-theme=yantar] .card-hero,:root[data-theme=yantar] .card-word{--muted:#ffe9c4}:root[data-theme=neon] .card-hero,:root[data-theme=neon] .card-word{--muted:#ffd6f1}
+.later-plan{font-size:15px;color:var(--muted)}
+.card-word .month-next .mono{display:none}
+.today-grid .card-word .word-note{max-width:62%;margin-top:8px;font-size:12px;line-height:1.3}
+.today-grid .card-word .month-next{margin-top:auto;padding-bottom:2px}
+
+/* 2027 */
+.year-hero{overflow:visible!important;--muted:var(--hot-caption);background:radial-gradient(90% 190% at 0 0,rgb(var(--hot)) 0,rgb(var(--mid)) 34%,rgba(var(--deep),.95) 68%,var(--glass-low) 104%)!important;box-shadow:inset 0 1px 0 rgba(var(--edge-rgb),.5),0 18px 70px -18px rgba(var(--hot),.6)!important}
+.year-hero .art{right:270px;top:18px;width:200px;height:200px}
+.year-title{color:#fff}.year-title b,.year-title span,.year-title em{background:linear-gradient(180deg,var(--day-a) 8%,var(--day-b) 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=noch] .year-hero{--muted:#d6e2ff}:root[data-theme=yantar] .year-hero{--muted:#ffe9c4}:root[data-theme=neon] .year-hero{--muted:#ffd6f1}:root[data-theme=led] .year-hero{--text:#fff;--muted:#e2fffa;color:#fff;background:radial-gradient(90% 190% at 0 0,#0fae9f 0,#07887e 50%,#066b66 105%)!important}
+.year-goal .art{right:58px;top:34px;width:84px;height:84px}
+.year-goal .badge{display:none}
+.year-months{padding-top:20px;margin-top:-14px}
+/* Лёд */
+:root[data-theme=led] .snow-real{filter:brightness(1.14) saturate(.8) drop-shadow(0 3px 3px rgba(0,80,80,.25))}
+:root[data-theme=led] .card-word{--muted:#0c4d4b}
+:root[data-theme=led] .art,:root[data-theme=led] .badge.has-art{filter:hue-rotate(var(--art-hue)) saturate(.95) brightness(1.25) drop-shadow(0 8px 12px rgba(0,80,80,.28))}
+
+/* огонь вместо палочек настроения */
+.fire{display:block;width:34px;height:32px;margin:-9px auto -1px;background-size:contain;background-repeat:no-repeat;background-position:center bottom;filter:hue-rotate(var(--art-hue)) saturate(var(--art-sat));opacity:.72;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.feeling-choice:hover .fire{transform:scale(1.12);opacity:1}.feeling-choice[aria-pressed=true] .fire,.feeling-choice[aria-checked=true] .fire{transform:scale(1.22);opacity:1}
+
+@media(max-width:1200px){.year-hero .art{display:none}}
+@media(max-width:700px){
+  .year-goal .art{right:56px;top:40px;width:76px;height:76px}
+  .today-grid .card-word,.today-grid .card-win,.today-grid .card-feeling,.today-grid .card-book{background:radial-gradient(120% 130% at 100% 100%,rgba(var(--hot),.92),rgba(var(--mid),.72) 36%,rgba(var(--deep),.4) 66%,transparent 100%),linear-gradient(178deg,var(--glass-top),var(--glass-low) 70%)}
+}
+@media(prefers-reduced-motion:reduce){.art{animation:none}}
+
+/* Readability tokens retain the approved glass, artwork and pools of light. */
+:root{--muted:#c5cfdf;--placeholder:#d0d7e3;--btn:#af2c0e;--btn-top:#c53912;--accent-ink:#fff}
+:root[data-theme=noch]{--muted:#c3d0ef;--placeholder:#cdd8f2;--btn:#2854b8;--btn-top:#315ec5}
+:root[data-theme=yantar]{--muted:#ddd2bb;--placeholder:#e4dac7;--btn:#854900;--btn-top:#925400;--accent-ink:#fff}
+:root[data-theme=neon]{--muted:#ead1ef;--placeholder:#eed7f1;--btn:#ad1677;--btn-top:#b61e80}
+:root[data-theme=led]{--muted:#245956;--placeholder:#285b58;--btn:#006c61;--btn-top:#087469;--accent-bright:#006b62}
+::placeholder{color:var(--placeholder);opacity:1}.primary,.glow{background:linear-gradient(180deg,var(--btn-top),var(--btn) 45%,var(--btn) 100%);color:#fff}
+.card-hero{--muted:var(--hero-caption-early);--placeholder:var(--hero-caption-early)}:root[data-theme=led] .today-grid .card-hero{--muted:#fff;--placeholder:#fff;background:radial-gradient(130% 150% at 0 0,#087c71 0,#076b63 50%,#06544f 105%)}
+:root[data-theme=led] .card-word{--muted:#174b48}.card-word{--placeholder:var(--muted)}
+:root[data-theme=led] .streak-row>.big-number,:root[data-theme=led] .now-line{color:#006259}
+.card-streaks .streak-list{padding-right:60px}.card-streaks .streak-row{padding-right:0}.card-streaks .art{right:7px;top:48px;width:55px;height:68px}.card-streaks .streak-title{overflow-wrap:normal}.card-streaks .streak-body .mono{letter-spacing:-.04em}.card-streaks .streak-row{gap:7px}
+.card-head h2{font-size:12px;letter-spacing:.065em}.card-hint,.mono,.clock span{font-size:12px}.card-brain .example-chips{display:none}.ring-center>.mono{font-size:12px;letter-spacing:-.08em}.brain-input{min-height:44px}.brain-bottom{margin-top:7px}.today-grid .card-brain .card-hint{display:none}.today-grid .brain-help{line-height:1.35}.card .icon-button,.card .check-button{min-width:28px;min-height:28px}.today-custom .today-side-row>.card-word .year-word{padding-right:78px;font-size:58px}.card .habit-row{min-height:28px}.card-word .art{width:90px;height:100px;top:48px}.today-custom .card-habits .habit-list{max-height:100%}.card-option-art{filter:hue-rotate(var(--art-hue)) saturate(var(--art-sat))}
+@media(min-width:1101px){.has-vetka .brand{margin-left:120px}.header-right{gap:9px}.today-grid:not(.today-custom){min-height:0;height:calc(100vh - 94px);height:calc(100dvh - 94px)}.card-feeling .feeling-choice>span:last-child{font-size:12px;letter-spacing:-.05em}.card-brain .brain-input{font-size:14px}.card-streaks .streak-body .mono{font-size:12px}.card-habits .habit-row .item-text{font-size:13px}.today-custom .today-top>.card{min-height:0}.today-custom .today-top{flex-basis:235px}.today-custom .today-goal-title{padding-right:8px}.today-custom .card-word .word-note{max-width:70%}.today-custom .today-side-row>.card{overflow:hidden}.today-custom .today-side-row>.card>.snow-real{position:absolute}.today-custom .today-side-row>.card{overflow:visible}}
+@media(max-width:700px){
+ .card-head h2,.card-hint,.mono,.clock span,.today-return,.chip,.hero-weekday,.ring-center>.mono,.part-label,.event-meta,.quick-label,.sleep-col>span,.habit-streak,.book-today,.feeling-choice>span:last-child,.streak-body .mono,.recent-win,.recent-win .mono,.month-next>.mono,.month-item .item-text,.word-note,.today-grid .card-word .word-note,.card-option-text>span{font-size:13px}
+ .nav button{font-size:12px}input,textarea,.brain-input,.top-form input,.quick-event input,.habit-add input,.streak-add input,.win-input,.win-who{font-size:16px!important}
+ .card .icon-button,.card .check-button,.day-navigation .today-return{min-width:44px;min-height:44px}.today-grid .card-hero{min-height:290px}.card-head{gap:6px}.card-hero .card-head h2{letter-spacing:0}.day-navigation{gap:0}.day-navigation .today-return{font-size:13px}.today-grid .card-brain{min-height:290px}.card .habit-row{min-height:44px}.card-streaks .streak-list{padding-right:68px}.cards-mobile{font-size:16px}
+}
+@media(min-width:1101px){
+ .today-dense .today-top{flex:0 0 230px}.today-dense .today-lower{flex:1;min-height:0}.today-dense .today-bottom{display:flex;gap:12px;flex:0 0 185px;min-height:0}.today-dense .today-bottom>.card{flex:1;min-width:0}.today-dense .today-lower>.card-plan{flex-basis:calc((100% - 28px)/3.2)}.today-dense .today-side-row{min-height:0}.today-dense .card-book .book-title{margin-top:0}.today-dense .card-book>.art{width:50px;height:40px}.today-dense .card-book .controls{margin-top:5px}.today-dense .card-word .year-word{font-size:48px}.today-dense .card-word>.art{width:64px;height:78px;right:4px}.today-dense .card-word .word-note{max-width:70%}.today-dense .card-feeling .feeling-choice>span:last-child{font-size:12px;letter-spacing:-.06em}.today-dense .card-feeling .feeling-choices{gap:2px}.today-dense .card-feeling .feeling-choice{padding-left:0;padding-right:0}.today-dense .card-feeling .fire{width:28px;height:28px}.today-dense .card-feeling .card-head{margin-bottom:8px}.today-dense .card-feeling .feeling-section+.feeling-section{margin-top:5px}.today-dense .card-streaks .streak-list{padding-right:44px}.today-dense .card-streaks>.art{width:42px;height:58px}.today-dense .card-streaks .streak-row>.big-number{font-size:35px;width:25px}.today-dense .card-streaks .streak-body .mono{font-size:12px;letter-spacing:-.07em}.habit-add{flex-shrink:0}.habit-list{flex-basis:0;min-height:0}.today-dense .card-habits .habit-row{min-height:28px}.today-dense .card-habits .habit-add{margin-top:3px}.today-dense .card-habits .habit-add input{padding:4px 7px}.today-dense .card-habits .week-dots{display:none}
+}
+@media(max-width:1100px){.today-custom .today-bottom{display:contents}}
+@media(min-width:1101px){.today-medium .today-side-row>.card{padding:12px}.today-medium .card-goal .big-number{font-size:48px}.today-medium .card-goal .today-goal-title{font-size:15px}.today-medium .card-goal>.art{width:60px;height:60px}.today-medium .card-goal .controls{margin-top:7px}.today-medium .card-goal>.progress{margin-top:5px}.today-medium .card-habits .week-dots{display:none}.today-medium .card-word .year-word{font-size:48px}.today-medium .card-habits .habit-list{justify-content:flex-start}.today-medium .card-habits .habit-add{margin-top:4px}.today-medium .card-habits .habit-add input{padding:4px 7px}}
+.today-goal-amount{flex-wrap:wrap;align-content:flex-start}.today-goal-amount>.mono{font:12px var(--mono);color:var(--muted)}
+@media(min-width:1101px){.today-dense .card-goal .card-head{margin-bottom:6px}.today-dense .today-goal-amount{flex:none;min-height:40px;margin:6px 0}.today-dense .today-goal-amount .big-number{font-size:40px}.today-dense .today-goal-amount>span:not(.mono){font-size:20px}.today-dense .card-goal .controls{margin-top:auto}.today-dense .card-habits .card-head{margin-bottom:5px}.today-dense .card-habits .habit-list{justify-content:flex-start}.today-dense .card-habits .habit-row{flex-shrink:0}}
+@media(max-width:700px){.today-goal-amount>.mono,.now-line,.now-line b,.feeling-label{font-size:13px}.today-grid .greeting{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}}
+@media(max-width:700px){.has-vetka .brand,.brand,.move-buttons .mono,.controls .icon-button{font-size:13px}}
+:root{--muted:#e0e5ef}:root[data-theme=led]{--muted:#174b48;--placeholder:#174b48}
+.card-hero .card-head h2{background:rgba(0,0,0,.42);padding:3px 5px;border-radius:4px;color:#fff}
+:root[data-theme=led] .card-hero .card-head h2{background:transparent;padding:3px 0}
+:root[data-theme=yantar] .card-word{--hot:190,104,16;--muted:#fff7e8}
+@media(min-width:1101px){.today-medium .today-goal-amount{flex:none;min-height:40px;margin:6px 0}.today-medium .card-goal .big-number{font-size:40px}.today-medium .card-goal .controls{margin-top:auto}.today-medium .card-goal .card-head{margin-bottom:6px}.today-medium .card-goal>.progress{margin-top:4px}.today-medium .today-goal-amount>span:not(.mono){font-size:20px}}
+.today-grid .card-streaks .streak-row>.big-number{width:auto;min-width:2ch;flex:0 0 auto}
+
+/* Второй круг: свет эталона и читаемая иерархия без подложек. */
+:root{--muted:#a9b5cb;--placeholder:#a9b5cb;--btn:#dc340c;--btn-top:#ff8d4a}
+:root[data-theme=noch]{--muted:#b0bfdf;--placeholder:#b0bfdf;--btn:#365ed1;--btn-top:#a0baff}
+:root[data-theme=yantar]{--muted:#bcb19d;--placeholder:#bcb19d;--btn:#995800;--btn-top:#ffd06a}
+:root[data-theme=neon]{--muted:#c9acd5;--placeholder:#c9acd5;--btn:#be207e;--btn-top:#ff9bdc}
+:root[data-theme=led]{--muted:#316663;--placeholder:#316663;--btn:#00786b;--btn-top:#48e4c9;--accent-bright:#008174}
+.primary,.glow{background:linear-gradient(180deg,var(--btn-top),var(--btn) 20%,var(--btn) 100%);color:#fff;box-shadow:inset 0 1px 0 #fff9,inset 0 -4px 8px -4px #0005,0 0 0 1px rgba(var(--accent-rgb),.55),0 4px 23px rgba(var(--accent-rgb),.68)}
+.primary:hover{filter:none;box-shadow:inset 0 1px #fffc,0 0 0 1px rgba(var(--accent-rgb),.7),0 4px 30px rgba(var(--accent-rgb),.8)}
+.today-grid .card-hero{background:radial-gradient(130% 150% at -10% -18%,rgb(var(--hot)) 0,rgb(var(--mid)) 38%,rgb(var(--deep)) 78%,var(--glass-low) 112%)}
+.card-hero .card-head h2,:root[data-theme=led] .card-hero .card-head h2{background:none;padding:0;text-shadow:0 2px 6px #0009}
+.card-hero{--muted:var(--hero-caption);--placeholder:var(--hero-caption)}
+:root[data-theme=led] .today-grid .card-hero{--muted:#e2fffa;background:radial-gradient(130% 150% at -10% -18%,#0fae9f 0,#087c71 38%,#066b66 105%)}
+.card-word .word-note{text-align:left;padding:0;color:var(--muted)}
+@media(min-width:1101px){.has-vetka .brand{margin-left:210px}.header-right{gap:9px}}
+@media(min-width:1101px) and (max-width:1300px){.nav{width:420px}.has-vetka .brand{margin-left:180px}#festive{width:200px;height:200px}.cards-toggle{padding:7px}.clock strong{font-size:17px}}
+/* Горячие участки требуют более светлых подписей, остальное стекло тихое. */
+.card-word{--muted:var(--word-caption)}
+:root[data-theme=yantar] .card-word{--hot:255,158,26;--muted:#fff3dd}
+:root[data-theme=led] .card-word{--muted:#174b48}
+.today-short .card-word{background:radial-gradient(85% 180% at 110% 115%,rgba(var(--hot),.98),rgba(var(--mid),.82) 35%,rgba(var(--deep),.35) 70%,transparent),linear-gradient(178deg,var(--glass-top),var(--glass-low) 78%)}
+.today-short .card-word .art{width:240px;height:240px;top:-25px;right:4px}
+.today-short .card-word .year-word{padding-right:210px;font-size:120px;line-height:1;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal}
+.today-short .card-word .word-note{max-width:calc(100% - 210px);font-size:13px}
+.today-short .card-goal>.art{width:120px;height:120px;top:48px;right:12px}
+.today-short .card-goal .big-number{font-size:84px}
+.today-short .today-goal-title{padding-right:105px}
+.today-short .today-goal-amount{padding-right:100px}
+@media(max-width:700px){
+ .today-grid .card-habits{min-height:0!important}.today-grid .card-word{min-height:245px}
+ .today-short .card-word .art{width:205px;height:205px;top:-12px;right:-6px}
+ .today-short .card-word .year-word{padding-right:125px;font-size:78px}
+ .today-short .card-word .word-note{max-width:58%}
+ .today-short .card-goal>.art{width:120px;height:120px}
+}
+
+.today-grid .card-habits .habit-list{flex:0 1 auto}.today-grid .habit-suggestions{flex:0 0 auto;align-content:flex-start}.today-grid:not(.today-custom) .habit-row{min-height:28px}
+.today-short .card-goal .today-goal-title{max-width:100%;padding-right:125px}
+.today-short .card-word .card-hint{margin-left:12px;margin-right:auto}
+@media(max-width:700px){
+ .today-grid.today-short .card-word .year-word{padding-right:155px;font-size:78px}
+ .today-grid.today-short .card-word .word-note{max-width:calc(100% - 155px)}
+}
+/* Подписи на горячих участках и зазор между огнём и названием настроения. */
+.card-win .recent-win .mono{color:#d8d1d8}
+:root[data-theme=led] .card-win .recent-win .mono{color:#174b48}
+:root[data-theme=yantar] .card-feeling{--muted:#e5d6bd}
+:root[data-theme=led] .card-feeling{--muted:#174b48}
+.feeling-choice .fire{width:30px;height:26px;margin:-7px auto 4px}
+:root[data-theme=yantar] .today-grid .card-hero{background:radial-gradient(130% 150% at 0 -16%,rgb(var(--hot)) 0,#985208 24%,rgb(var(--deep)) 78%,var(--glass-low) 112%)}
+:root[data-theme=led] .today-grid .card-hero{background:radial-gradient(130% 150% at -22% -35%,#0fae9f 0,#087c71 38%,#066b66 105%)}
+:root[data-theme=yantar] .today-grid .card-word{background:radial-gradient(120% 150% at 112% 112%,#da850b,#8d4b0b 38%,#29180d 80%,var(--glass-low))}
+:root[data-theme=neon] .card-feeling{--muted:#e3c3eb}
+.today-grid .card-word .card-hint{margin-left:12px;margin-right:auto}
+@media(max-width:1300px){
+ .card-feeling .feeling-choice:nth-child(n+2){color:var(--feeling-caption)}
+ :root[data-theme=noch] .card-feeling .feeling-choice:nth-child(n+2){color:#e3ebff}
+ :root[data-theme=neon] .card-feeling .feeling-choice:nth-child(n+2){color:#ffe5f7}
+ :root[data-theme=yantar] .card-feeling .feeling-choice:nth-child(n+2){color:#fff4df}
+ :root[data-theme=led] .card-feeling .feeling-choice:nth-child(n+2){color:#174b48}
+ .today-grid .card-feeling{background:radial-gradient(120% 130% at 110% 140%,rgba(var(--hot),.95),rgba(var(--mid),.7) 30%,rgba(var(--deep),.4) 66%,transparent),linear-gradient(178deg,var(--glass-top),var(--glass-low) 70%)}
+}
+@media(max-width:700px){
+ .card-book .book-today{flex-basis:100%;margin-left:0}
+ :root[data-theme=led] .card-move .move-buttons .mono{color:#174b48}
+ :root[data-theme=led] .card-top input::placeholder{color:#285b58}
+}
+/* Исходный жар года не должен затемняться дополнительной плёнкой. */
+.year-layout .year-hero::before{display:none}
+.year-hero-left>.mono{text-shadow:0 2px 6px #0009}
+
+:root[data-theme=led] .card-book .book-today{color:#174b48}
+/* Длительность остаётся тихой и на почти чёрном нижнем участке плана. */
+.event-meta{color:#959fb3}
+:root[data-theme=noch] .event-meta{color:#9ba8c4}
+:root[data-theme=yantar] .event-meta{color:#a59c8a}
+:root[data-theme=neon] .event-meta{color:#b197bb}
+:root[data-theme=led] .event-meta{color:var(--muted)}
+
+/* Предметы целей – того же размера, что в утверждённом виде; карандаш и шаг стоят у правого края. */
+.year-layout .year-goal .card-head>.icon-button{margin-right:0}
+.year-layout .year-goal .art{right:84px;top:22px;width:84px;height:84px}
+.year-layout .year-goal-values{padding-right:0}
+/* Подписи, которые попадают на самое яркое красное пятно. */
+.wk-calendar .wk-zone,.wk-calendar .wk-weekday,.wk-calendar .wk-hour,.wk-calendar .wk-all-label,.card .card-hint{color:color-mix(in srgb,var(--muted) 45%,var(--text))}
+.notes-search::placeholder{color:color-mix(in srgb,var(--muted) 40%,var(--text))}
+.year-hero-left>.mono,.year-hero-word>.mono,.year-countdown{color:#fff}
+:root[data-theme=yantar] .year-hero-left>.mono{text-shadow:0 1px 3px #000c,0 0 8px #0008}
+:root[data-theme=led]{--muted:#2f5f5e;--placeholder:#2a5a58}
+:root[data-theme=led] .year-hero{--muted:#fff}
+@media(max-width:700px){
+ .nav{background:color-mix(in srgb,var(--nav) 30%,var(--glass-mid));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .year-layout .year-goal .art{right:78px;top:18px;width:74px;height:74px}
+ .today-grid.today-short .card-word{min-height:285px}
+ .today-grid.today-short .card-word .year-word{padding-right:0;font-size:84px}
+ .today-grid.today-short .card-word .art{width:178px;height:178px;top:auto;bottom:-4px;right:-8px}
+ .today-grid.today-short .card-word .word-note{max-width:48%}
+ .me-backup>.muted{padding-right:62px}
+}
+@media(max-width:700px){.nav{background:rgba(16,20,28,.96)}:root[data-theme=noch] .nav{background:rgba(14,19,42,.96)}:root[data-theme=yantar] .nav{background:rgba(22,20,20,.96)}:root[data-theme=neon] .nav{background:rgba(34,14,46,.96)}:root[data-theme=led] .nav{background:rgba(255,255,255,.96)}}
+:root[data-theme=led] .year-hero{background:radial-gradient(110% 190% at -14% -30%,#0fae9f 0,#087c71 40%,#066b66 105%)!important}
+:root[data-theme=yantar] .year-hero{background:radial-gradient(100% 190% at 0 -22%,rgb(var(--hot)) 0,#985208 26%,rgb(var(--deep)) 72%,var(--glass-low) 106%)!important}
+
+/* Плашка «Вернуть» не закрывает последнюю кнопку ленты. */
+@media(max-width:700px){#screen{padding-bottom:84px}}
+
+
+/* Custom themes use the same light and glass as the five approved palettes. */
+:root[data-theme=svoya] .card-hero,:root[data-theme=svoya] .card-word{--muted:#e3e9f5;--placeholder:#e3e9f5}
+:root[data-theme=svoya] .primary,:root[data-theme=svoya] .glow{background:linear-gradient(180deg,var(--accent-bright),var(--btn) 20%,var(--btn))}
+.swatch-svoya{background-color:var(--svoya-accent,#7c5cff)}.me-themes{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:700px){.me-themes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(min-width:1101px){
+ .today-with-banners.today-short .card-goal .today-goal-amount{flex:none;min-height:0;margin:6px 0}
+ .today-with-banners.today-short .card-goal .big-number{font-size:64px}
+ .today-with-banners.today-short .card-goal>.progress{margin-top:8px}
+ .today-with-banners.today-short .card-goal .controls{margin-top:auto}
+}
+
+@media(min-width:1101px){
+ .today-reordered .today-wide-row>.card-word .year-word{padding-right:150px}
+ .today-reordered .card-word>.art{width:150px;height:150px;top:24px;right:4px}
+ .today-reordered .today-side-row>.card-goal{padding:12px}
+ .today-reordered .card-goal .card-head{margin-bottom:6px}
+ .today-reordered .card-goal .today-goal-title{padding-right:75px;font-size:15px}
+ .today-reordered .card-goal .today-goal-amount{padding-right:65px;min-height:0;flex:none;margin:4px 0}
+ .today-reordered .card-goal .big-number{font-size:38px}
+ .today-reordered .card-goal>.art{width:64px;height:64px;top:46px}
+ .today-reordered .card-goal>.progress{margin-top:4px}
+ .today-reordered .card-goal .controls{margin-top:auto}
+}
+@media(min-width:1101px){
+ .today-short .card-goal .goal-empty{padding-right:125px}
+ .today-reordered .card-goal .goal-empty{padding-right:75px}
+ .today-reordered .custom-item{min-height:28px}
+ .today-reordered .custom-body{row-gap:6px}
+}
+.me-theme-svoya{--preview-glow:var(--svoya-glow,#60489a);--preview-accent:var(--svoya-accent,#ac92ff)}
+
+/* Palette tokens: zhar keeps the exact approved values, other themes inherit their own hues. */
+:root{--edge-rgb:255,220,196;--sheen-rgb:255,206,168;--ring-glow-rgb:255,200,150;--progress-glow-rgb:255,220,190;--hot-caption:#ffd9cc;--word-caption-early:#f6c3b4;--hero-caption-early:#fff1e9;--hero-caption:#ffe5da;--word-caption:#ffe3d7;--feeling-caption:#fff4ed;--week-accent:#ff9b79;--week-caption-three:#ead2ca;--week-caption-two:#dcc8c3;--week-caption-four:#ffe3d7;--nav-active-text:#241b19;--nav-pill-bg:#fffaf6;--toast-bg:#fff8ed;--toast-text:#2d221b;--toast-action:#9b3b0f;--toast-border:#34251d22}
+:root[data-theme=noch],:root[data-theme=led],:root[data-theme=neon],:root[data-theme=svoya]{--edge-rgb:var(--accent-rgb);--sheen-rgb:var(--accent-rgb);--ring-glow-rgb:var(--accent-rgb);--progress-glow-rgb:var(--accent-rgb);--hot-caption:var(--day-a);--word-caption-early:var(--day-a);--hero-caption-early:var(--day-a);--hero-caption:var(--day-a);--word-caption:var(--day-a);--feeling-caption:var(--text);--week-accent:var(--accent-bright);--week-caption-three:var(--text);--week-caption-two:var(--text);--week-caption-four:var(--text);--nav-active-text:#101826;--nav-pill-bg:var(--text);--toast-bg:var(--glass-mid);--toast-text:var(--text);--toast-action:var(--accent-bright);--toast-border:var(--line-top)}
+
+/* Карточка не бывает ниже своего содержимого: не влезло в экран – прокручивается страница, а не режутся карточки. */
+@media(min-width:1101px){
+ .today-grid.today-custom:not(.today-own){height:auto;min-height:calc(100vh - var(--grid-top,94px));min-height:calc(100dvh - var(--grid-top,94px))}
+ .today-custom:not(.today-own) .today-top,.today-custom:not(.today-own) .today-bottom{flex:0 0 auto}
+ .today-custom:not(.today-own) .today-top>.card{min-height:230px}
+ .today-custom:not(.today-own) .today-bottom>.card{min-height:182px}
+ .today-custom:not(.today-own) .today-lower{flex:1 0 auto;min-height:0}
+ .today-custom:not(.today-own) .today-side-row{flex:1 0 auto;min-height:174px}
+ .today-custom:not(.today-own) .today-side-row>.card{min-height:0;height:auto}
+ .today-custom:not(.today-own) .today-lower>.card-plan{contain:size;min-height:360px;max-height:none}
+ .today-custom .today-top>.card{grid-row:1}
+ .today-custom .habit-list{overflow:visible}
+ .today-dense .card-win .recent-wins{max-height:44px;overflow:hidden}
+ .today-custom:not(.today-own).today-medium .today-top>.card{min-height:222px}
+ .today-custom:not(.today-own).today-dense .today-top>.card{min-height:222px}
+ .today-short .today-side-row:has(>.card:nth-child(3)) .card-goal>.art{width:60px;height:60px;top:46px;right:10px}
+ .today-short .today-side-row:has(>.card:nth-child(3)) .card-goal .big-number{font-size:48px}
+ .today-reordered .today-side-row:has(>.card:nth-child(3))>.card-word>.art{width:58px;height:76px;top:44px;right:4px}
+ .today-reordered .today-side-row>.card-word>.art{max-height:calc(100% - 54px)}
+ .today-reordered .today-side-row:has(>.card:nth-child(3))>.card-word .year-word{font-size:44px;padding-right:56px}
+ .today-custom:not(.today-own).today-medium .today-side-row{min-height:166px}
+ .today-custom:not(.today-own).today-dense .today-bottom>.card{min-height:172px}
+ .habit-streak{white-space:nowrap}
+}
+
+/* Шесть дизайнов на телефоне: «Своя» не вылезает за панель. */
+@media(max-width:700px){
+ .theme-panel{width:min(336px,calc(100vw - 24px));padding-left:18px;padding-right:18px}
+ .theme-panel #swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;justify-items:center}
+}
+@media(max-width:355px){.theme-panel #swatches{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px;padding-bottom:20px}.brand>span:last-child{display:none}}
