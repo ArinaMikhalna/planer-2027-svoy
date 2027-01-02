@@ -32,7 +32,7 @@
     const name = nameFor(card);
     if (!name || card.querySelector(':scope>.art') || !has(`--art-${name}`)) return;
     const item = P.el('div', 'art art-' + name); item.setAttribute('aria-hidden', 'true');
-    item.style.backgroundImage = `var(--art-${name})`; item.style.animationDelay = `-${hash(name) % 7}s`; card.prepend(item);
+    item.style.backgroundImage = `var(--art-${name})`; item.style.animationDelay = `-${(hash(name) % 7 + performance.now() / 1000).toFixed(2)}s`; card.prepend(item);
   }
   function mini(card) {
     const name = MINI[card.dataset.card], badge = card.querySelector('.card-head .badge');

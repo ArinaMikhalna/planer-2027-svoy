@@ -252,3 +252,9 @@
 @media(min-width:1101px){
  .today-own.today-own-medium .today-side{display:grid;grid-auto-rows:1fr}
 }
+
+/* Узкое окно: кнопка «Карточки» остаётся значком, иначе шапка шире окна и выбор дизайна уходит за край. */
+@media(min-width:701px) and (max-width:960px){
+ .cards-toggle{display:inline-flex;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
+ .cards-toggle>span:not(.icon){display:none}
+}

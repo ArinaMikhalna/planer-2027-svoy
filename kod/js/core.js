@@ -670,15 +670,29 @@
       await transition.finished;
     } catch (_) { apply(); } finally { PL._changingTheme = false; const next = PL._nextTheme; PL._nextTheme = null; if (next) PL.changeTheme(...next); }
   };
+  // Подложка меню повторяет настоящую кнопку: названия экранов разной длины, поэтому и кнопки разной ширины.
+  let pillWatch = null, enterTimer = 0;
+  PL.placePill = (slide = false) => {
+    const nav = document.querySelector('.nav'), pill = nav?.querySelector('.nav-pill'), active = nav?.querySelector('[aria-current=page]');
+    if (!pill || !active) return;
+    const box = nav.getBoundingClientRect(), item = active.getBoundingClientRect(); if (!item.width) return;
+    const left = `${(item.left - box.left - nav.clientLeft).toFixed(2)}px`, width = `${item.width.toFixed(2)}px`, was = nav.style.getPropertyValue('--pill-width');
+    if (was === width && nav.style.getPropertyValue('--pill-left') === left) return;
+    const still = !slide || !was; if (still) pill.style.transition = 'none';
+    nav.style.setProperty('--pill-left', left); nav.style.setProperty('--pill-width', width);
+    if (still) { pill.getBoundingClientRect(); pill.style.transition = ''; }
+  };
   PL.navigate = screen => {
     if (PL.view && !PL.view.screens().some(s => s.id === screen)) screen = 'today';
     if (!Object.hasOwn(PL.screens, screen)) screen = 'today';
     PL.screens[PL.screen]?.destroy?.(); PL.screen = screen;
     const root = document.getElementById('screen'); root.replaceChildren(); root.dataset.screen = screen;
+    // Карточки плавно появляются только при входе на экран: перерисованная после нажатия карточка не должна гаснуть.
+    root.classList.add('screen-enter'); clearTimeout(enterTimer); enterTimer = setTimeout(() => root.classList.remove('screen-enter'), 700);
     PL.screens[screen].render(root); document.getElementById('cards-toggle')?.toggleAttribute('hidden', screen !== 'today');
     const buttons = [...document.querySelectorAll('[data-screen-link]')];
     buttons.forEach(b => { const active = b.dataset.screenLink === screen; b.setAttribute('aria-current', active ? 'page' : 'false'); });
-    document.querySelector('.nav').style.setProperty('--active-index', buttons.findIndex(b => b.dataset.screenLink === screen));
+    PL.placePill(true); pillWatch?.disconnect(); pillWatch = new ResizeObserver(() => PL.placePill()); [document.querySelector('.nav'), ...buttons].forEach(node => pillWatch.observe(node));
     if (location.hash !== '#' + screen) location.hash = screen;
     PL.decor?.refresh(); document.title = `${PL.dayScore(PL.day)}% · ${PL.view?.brand() || 'Планер 2027'}`;
   };
